@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  /* Canvas & Neutrals */
+  --bone-white:    #fffef7;
+  --ink-black:     #000000;
+  --graphite:      #666666;
+  --ash:           #aaaaaa;
+  --charcoal:      #4d4c4a;
+
+  /* Chromatic Accents */
+  --magenta-bloom: #8a0467;
+  --forest-teal:   #03624c;
+  --powder-blue:   #a5c8eb;
+  --candy-pink:    #ffacea;
+  --mint-wash:     #a5ebd6;
+  --navy-ink:      #101731;
+  --signal-yellow: #ffd001;
+
+  /* Type Scale */
+  --font-body:     'Inter', system-ui, sans-serif;
+}
+
+/* ─── Tailwind v4 Theme Tokens ───────────────────────────────────────── */
+@theme inline {
+  --color-bone-white:    var(--bone-white);
+  --color-ink-black:     var(--ink-black);
+  --color-graphite:      var(--graphite);
+  --color-ash:           var(--ash);
+  --color-charcoal:      var(--charcoal);
+  --color-magenta-bloom: var(--magenta-bloom);
+  --color-forest-teal:   var(--forest-teal);
+  --color-powder-blue:   var(--powder-blue);
+  --color-candy-pink:    var(--candy-pink);
+  --color-mint-wash:     var(--mint-wash);
+  --color-navy-ink:      var(--navy-ink);
+  --color-signal-yellow: var(--signal-yellow);
+
+  --font-sans: var(--font-body);
+
+  /* Radii */
+  --radius-pill: 1440px;
+  --radius-card: 0px;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bone-white);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  font-weight: 400;
+  /* No box-shadows anywhere — design has zero elevation */
+  box-shadow: none;
+}
+
+/* ─── Typography Utilities ───────────────────────────────────────────── */
+
+/* Caption — 12px */
+.type-caption {
+  font-size: 12px;
+  line-height: 1.43;
+  letter-spacing: -0.018px;
+  font-weight: 400;
+}
+
+/* Body SM — 14px */
+.type-body-sm {
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.018px;
+  font-weight: 400;
+}
+
+/* Body — 16px */
+.type-body {
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.018px;
+  font-weight: 400;
+}
+
+/* Subheading — 20px */
+.type-subheading {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.018px;
+  font-weight: 300;
+}
+
+/* Heading SM — 34px */
+.type-heading-sm {
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: -0.02px;
+  font-weight: 300;
+}
+
+/* Heading — 54px */
+.type-heading {
+  font-size: clamp(36px, 5.6vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.023px;
+  font-weight: 300;
+}
+
+/* Display — 84px */
+.type-display {
+  font-size: clamp(48px, 8.75vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 300;
+}
+
+/* Eyebrow / Meta */
+.type-eyebrow {
+  font-size: 12px;
+  line-height: 1.43;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+/* ─── Component Tokens ───────────────────────────────────────────────── */
+
+/* Pill button / tag / menu */
+.pill {
+  border-radius: 1440px;
+}
+
+/* Tag pill - default */
+.tag-pill {
+  border-radius: 1440px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--ash);
+  color: var(--ink-black);
+  background: transparent;
+  display: inline-block;
+}
+
+/* Tag pill - accent */
+.tag-pill-accent {
+  background: var(--signal-yellow);
+  border: none;
+  color: var(--ink-black);
+}
+
+/* ─── No Shadows Rule ────────────────────────────────────────────────── */
+* {
+  box-shadow: none !important;
+}
+
+/* ─── Link Reset ─────────────────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Image Reset ────────────────────────────────────────────────────── */
+img {
+  display: block;
+  max-width: 100%;
+  border-radius: 0; /* sharp corners everywhere on editorial surfaces */
+}
+
+/* ─── Line Clamp ─────────────────────────────────────────────────────── */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
