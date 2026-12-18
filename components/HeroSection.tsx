@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, stagger, createTimeline } from "animejs";
+import Image from "next/image";
+import { createTimeline, stagger } from "animejs";
 
 // ─── Static data ────────────────────────────────────────────────────────────
 const HERO_HEADLINE = "PHOTOKANO";
@@ -34,9 +35,7 @@ function SplitText({ text, className }: { text: string; className?: string }) {
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const eyebrowRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const imageBandRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -171,43 +170,31 @@ export default function HeroSection() {
           overflow: "hidden",
         }}
       >
-        {/* Editorial photo — warm atmospheric */}
+        {/* Editorial photo — full-bleed documentary */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: `
-              linear-gradient(
-                135deg,
-                #c4a882 0%,
-                #b8956e 20%,
-                #8b6e52 40%,
-                #6b5240 60%,
-                #4a3728 80%,
-                #2d2018 100%
-              )
-            `,
           }}
         >
-          {/* Simulated photographic grain overlay */}
-          <div
+          <Image
+            src="/images/hero.jpg"
+            alt="Pasangan berjalan bergandengan tangan di koridor beton hangat dengan dedaunan tropis saat golden hour di Jakarta"
+            fill
+            priority
+            sizes="100vw"
             style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage: `
-                radial-gradient(ellipse at 30% 40%, rgba(255,220,160,0.35) 0%, transparent 60%),
-                radial-gradient(ellipse at 75% 65%, rgba(180,120,60,0.2) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 20%, rgba(255,240,200,0.15) 0%, transparent 40%)
-              `,
+              objectFit: "cover",
+              objectPosition: "center 45%",
             }}
           />
-          {/* Dark vignette for text legibility */}
+          {/* Subtle vignette for bottom-left text legibility */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)",
+                "linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.18) 45%, transparent 100%)",
             }}
           />
         </div>
@@ -253,18 +240,21 @@ export default function HeroSection() {
           </h2>
 
           {/* Chromatic accent stroke below headline */}
-          <div
+          <a
+            href="#portofolio"
             className="hero-overlay-text"
             style={{
               opacity: 0,
               marginTop: "20px",
-              display: "flex",
+              display: "inline-flex",
               alignItems: "center",
               gap: "16px",
+              textDecoration: "none",
             }}
           >
-            <div
+            <span
               style={{
+                display: "block",
                 width: "40px",
                 height: "1.5px",
                 background: "var(--candy-pink)",
@@ -276,12 +266,12 @@ export default function HeroSection() {
                 fontWeight: 400,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: "rgba(255,254,247,0.65)",
+                color: "rgba(255,254,247,0.85)",
               }}
             >
               Lihat Portofolio
             </span>
-          </div>
+          </a>
         </div>
 
         {/* Top-right: tag pill */}

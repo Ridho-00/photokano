@@ -187,3 +187,8 @@ img {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ─── Editorial Image Hover ──────────────────────────────────────────── */
+.portfolio-card:hover .card-image-inner {
+  transform: scale(1.03);
+}

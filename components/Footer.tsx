@@ -1,9 +1,27 @@
 // Server Component
-const LINKS = {
-  Layanan: ["Fotografi Pernikahan", "Portrait Session", "Street Photography", "Komersial & Produk"],
-  Studio: ["Tentang Kami", "Tim Fotografer", "Peralatan & Setup", "Proses Kerja"],
-  Klien: ["Cara Pesan", "Paket Harga", "Galeri Klien", "Testimoni"],
-  Kontak: ["Konsultasi Gratis", "WhatsApp Langsung", "Email", "Instagram"],
+const LINKS: Record<string, { label: string; href: string }[]> = {
+  Layanan: [
+    { label: "Fotografi Pernikahan", href: "#kontak" },
+    { label: "Portrait Session", href: "#kontak" },
+    { label: "Street Photography", href: "#portofolio" },
+    { label: "Komersial & Produk", href: "#kontak" },
+  ],
+  Studio: [
+    { label: "Pendekatan Kami", href: "#pendekatan" },
+    { label: "Karya Pilihan", href: "#portofolio" },
+    { label: "Format & Peralatan", href: "#pendekatan" },
+    { label: "Beranda", href: "#hero" },
+  ],
+  Klien: [
+    { label: "Mulai Konsultasi", href: "#kontak" },
+    { label: "Daftar Layanan", href: "#kontak" },
+    { label: "Galeri Portofolio", href: "#portofolio" },
+  ],
+  Kontak: [
+    { label: "Formulir Proyek", href: "#kontak" },
+    { label: "halo@photokano.id", href: "mailto:halo@photokano.id" },
+    { label: "Kemang, Jakarta Selatan", href: "#kontak" },
+  ],
 };
 
 export default function Footer() {
@@ -106,9 +124,9 @@ export default function Footer() {
             </p>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
               {items.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <a
-                    href="#"
+                    href={link.href}
                     style={{
                       fontSize: "14px",
                       fontWeight: 400,
@@ -117,7 +135,7 @@ export default function Footer() {
                       lineHeight: 1.4,
                     }}
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
